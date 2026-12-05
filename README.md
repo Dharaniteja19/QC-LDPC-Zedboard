@@ -5,6 +5,9 @@ This project develops a shared minimum/second-minimum check-node unit, verifies 
 This overview follows **QC_LDPC_Project_Report_v2.pdf**, dated 27 November 2026.
 
 **Authors** — Dharani Teja M (124EC0016) and Narendiran VB (124EC0017)  
+**Course** — VLSI System Design Practice, 2026–2027  
+**Guide** — Dr. P Ranga Babu  
+**Department** — Electronics and Communication Engineering, IIITDM Kurnool
 
 ## Configuration
 
@@ -59,9 +62,10 @@ An APP snapshot supplies consistent inputs while a separate bank accumulates upd
 
 Gate-level verification was functional. SDF-annotated timing simulation remains future work.
 
-![CNU waveform](results/cadence/images/cnu_waveform.png)
-![Pipelined CNU waveform](results/cadence/images/pipe_cnu_waveform.png)
-![Decoder waveform](results/cadence/images/ldpc_pipe_core_waveform.png)
+<table>
+<tr><td align="center"><a href="results/cadence/images/cnu_waveform.png"><img src="results/cadence/images/cnu_waveform.png" width="320" alt="CNU waveform"></a><br><b>CNU waveform</b></td><td align="center"><a href="results/cadence/images/pipe_cnu_waveform.png"><img src="results/cadence/images/pipe_cnu_waveform.png" width="320" alt="Pipelined CNU waveform"></a><br><b>Pipelined CNU waveform</b></td></tr>
+<tr><td align="center"><a href="results/cadence/images/ldpc_pipe_core_waveform.png"><img src="results/cadence/images/ldpc_pipe_core_waveform.png" width="320" alt="Decoder waveform"></a><br><b>Decoder waveform</b></td></tr>
+</table>
 
 ## FPGA implementation
 
@@ -84,8 +88,9 @@ The 100 MHz board oscillator drives an MMCM-generated 142.857 MHz decoder clock.
 
 The vectorless power estimate has low confidence. Laboratory power measurements and activity-based estimation remain pending. Timing closure was established at the reported 7 ns operating point.
 
-![Vivado system schematic](results/vivado/images/vivado_top_schematic.png)
-![Vivado device layout](results/vivado/images/vivado_device_layout.png)
+<table>
+<tr><td align="center"><a href="results/vivado/images/vivado_top_schematic.png"><img src="results/vivado/images/vivado_top_schematic.png" width="320" alt="Vivado system schematic"></a><br><b>Vivado system schematic</b></td><td align="center"><a href="results/vivado/images/vivado_device_layout.png"><img src="results/vivado/images/vivado_device_layout.png" width="320" alt="Vivado device layout"></a><br><b>Vivado device layout</b></td></tr>
+</table>
 
 ## Cadence Genus synthesis
 
@@ -95,7 +100,9 @@ The vectorless power estimate has low confidence. Laboratory power measurements 
 | pipe_cnu | 5 ns clock | 2,392 | 9,169.362 | +3,022.3 ps | 0.637 |
 | ldpc_pipe_core | 5 ns clock | 119,117 | 434,615.994 | +2,195.7 ps | 30.365 |
 
-![Genus decoder summary](results/cadence/images/ldpc_pipe_core_reports_summary.png)
+<table>
+<tr><td align="center"><a href="results/cadence/images/ldpc_pipe_core_reports_summary.png"><img src="results/cadence/images/ldpc_pipe_core_reports_summary.png" width="320" alt="Genus decoder summary"></a><br><b>Genus decoder summary</b></td></tr>
+</table>
 
 ## Cadence Innovus physical design
 
@@ -111,7 +118,9 @@ The flow includes floorplanning, placement, clock-tree synthesis for sequential 
 
 GDSII sizes are reported project outcomes. The repository provides the associated reports and screenshots. Standalone LVS and foundry rule-deck DRC remain pending.
 
-![Innovus decoder checks](results/cadence/images/ldpc_pipe_core_drc_timing.png)
+<table>
+<tr><td align="center"><a href="results/cadence/images/ldpc_pipe_core_drc_timing.png"><img src="results/cadence/images/ldpc_pipe_core_drc_timing.png" width="320" alt="Innovus decoder checks"></a><br><b>Innovus decoder checks</b></td></tr>
+</table>
 
 ## ZedBoard demonstration
 
