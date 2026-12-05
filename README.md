@@ -2,31 +2,27 @@
 
 We designed a pipelined check-node unit and integrated 14 cores into a 648-bit, rate-1/2 QC-LDPC decoder for the ZedBoard. Each unit finds the smallest and second-smallest incoming message magnitudes so it can exclude each destination edge when computing the outgoing message. The design uses a lifting factor of 27 and 8-bit messages.
 
-## FPGA implementation
 
-Vivado targeted the XC7Z020-CLG484-1 with zed_soc_top as the top module. The 100 MHz board oscillator drives a generated decoder clock of 142.857 MHz. The original routed build generated a bitstream with the following results.
+Start with the [implementation and verification results](result.md) for timing, FPGA resource use, and simulation waveforms.
 
-| Routed metric | Result |
-|---|---:|
-| Worst setup slack | +0.172 ns |
-| Worst hold slack | +0.023 ns |
-| Slice LUTs | 37,126 (69.79%) |
-| Slice registers | 27,103 (25.47%) |
-| Block RAM tiles | 3 |
-| DSPs | 0 |
-| DRC violations | 0 |
+## Project layout
 
-The complete pipeline matched the reference model on 12 test frames. The board-interface simulation matched on all eight demo frames. Two difficult noisy frames reached the decoder iteration limit.
+| Path | Contents |
+|---|---|
+| [rtl](rtl) | Ten Verilog modules for the check node, pipelined decoder, board wrapper, and demo interface |
+| [vivado](vivado) | Tcl scripts for board project creation, processing-system configuration, and implementation |
+| [results/fpga](results/fpga) | Six routed implementation reports |
+| [results/verification](results/verification) | Check-node, lane, pipeline, and board-interface simulation logs |
+| [results/images](results/images) | Block-level and final simulation screenshots |
 
-## Simulation images
+## Decoder architecture
 
-![Block-level simulation](results/images/blk_2_sim_final_1.png)
+The FPGA build targets the Zynq-7020 using [zed_soc_top](rtl/zed_soc_top.v). The [board demo](rtl/zed_demo_top.v) supplies test frames and checks decoder outputs. The [pipelined decoder](rtl/ldpc_pipe_core.v) processes check-node messages using the [pipelined CNU](rtl/pipe_cnu.v). The decoder clock is derived from the 100 MHz board oscillator.
 
-![Final simulation output](results/images/final_sim_op_1.png)
+## Vivado flow
 
-## Repository contents
+The [board build script](vivado/build_board.tcl) is the starting point for the original Vivado project. A full rebuild also requires the original board constraints. The reported measurements come from the completed implementation. The board-interface test results come from simulation.
 
-- [RTL](rtl) contains the Verilog modules.
-- [Vivado scripts](vivado) contains the Tcl used in the original project. A board rebuild also requires the original XDC constraints.
-- [FPGA reports](results/fpga) contains the routed timing, utilization, power, clock and design checks.
-- [Verification logs](results/verification) contains the recorded simulation results.
+## Related team project
+
+The [team repository](https://github.com/Narendiran2005vb/QC-LDPC-Decoder) documents the SystemVerilog variants and their separate Vivado runs.
