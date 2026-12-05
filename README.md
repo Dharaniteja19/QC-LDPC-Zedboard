@@ -35,3 +35,7 @@ vivado -mode batch -source vivado/build_board.tcl
 ```
 
 The flow creates the PS7 configuration, synthesizes the RTL, implements the design, and writes the reports and bitstream. The checked-in reports record the earlier verified run. This repository packaging update has not been rebuilt in Vivado.
+
+## Additional team variants
+
+[Team RTL and synthesis flows](team_variants) include the serial, parallel, and generated layered designs. [Timing, resource, power, and throughput comparisons](team_variants/result.md) retain the saved team results and their provenance.
