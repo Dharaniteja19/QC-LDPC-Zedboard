@@ -175,3 +175,25 @@ Board constraints are stored as Tcl files and explicitly assigned XDC file type 
 - Perform standalone LVS and rule-deck DRC.
 - Measure board power and use representative switching activity for estimation.
 - Investigate banked synchronous BRAM for APP storage with corresponding scheduling and verification changes.
+
+## Genus schematics and Innovus layouts
+
+The [Cadence reports](results/cadence) cover synthesis, post-route timing, DRC and connectivity.
+
+### genus
+
+<table>
+<tr><td align="center"><a href="results/genus/cnu_schematic.gif"><img src="results/genus/cnu_schematic.gif" width="320" alt="CNU schematic"></a><br><b>CNU schematic</b></td><td align="center"><a href="results/genus/ldpc_pipe_core_schematic.gif"><img src="results/genus/ldpc_pipe_core_schematic.gif" width="320" alt="Decoder core schematic"></a><br><b>Decoder core schematic</b></td></tr>
+<tr><td align="center"><a href="results/genus/pipe_cnu_schematic.gif"><img src="results/genus/pipe_cnu_schematic.gif" width="320" alt="Pipelined CNU schematic"></a><br><b>Pipelined CNU schematic</b></td></tr>
+</table>
+
+### innovus
+
+<table>
+<tr><td align="center"><a href="results/innovus/cnu_floorplan.gif"><img src="results/innovus/cnu_floorplan.gif" width="320" alt="CNU floorplan"></a><br><b>CNU floorplan</b></td><td align="center"><a href="results/innovus/cnu_placed.gif"><img src="results/innovus/cnu_placed.gif" width="320" alt="CNU placed"></a><br><b>CNU placed</b></td></tr>
+<tr><td align="center"><a href="results/innovus/cnu_routed.gif"><img src="results/innovus/cnu_routed.gif" width="320" alt="CNU routed"></a><br><b>CNU routed</b></td><td align="center"><a href="results/innovus/ldpc_pipe_core_cts.gif"><img src="results/innovus/ldpc_pipe_core_cts.gif" width="320" alt="Decoder core clock tree"></a><br><b>Decoder core clock tree</b></td></tr>
+<tr><td align="center"><a href="results/innovus/ldpc_pipe_core_floorplan.gif"><img src="results/innovus/ldpc_pipe_core_floorplan.gif" width="320" alt="Decoder core floorplan"></a><br><b>Decoder core floorplan</b></td><td align="center"><a href="results/innovus/ldpc_pipe_core_placed.gif"><img src="results/innovus/ldpc_pipe_core_placed.gif" width="320" alt="Decoder core placed"></a><br><b>Decoder core placed</b></td></tr>
+<tr><td align="center"><a href="results/innovus/ldpc_pipe_core_routed.gif"><img src="results/innovus/ldpc_pipe_core_routed.gif" width="320" alt="Decoder core routed"></a><br><b>Decoder core routed</b></td><td align="center"><a href="results/innovus/pipe_cnu_cts.gif"><img src="results/innovus/pipe_cnu_cts.gif" width="320" alt="Pipelined CNU clock tree"></a><br><b>Pipelined CNU clock tree</b></td></tr>
+<tr><td align="center"><a href="results/innovus/pipe_cnu_floorplan.gif"><img src="results/innovus/pipe_cnu_floorplan.gif" width="320" alt="Pipelined CNU floorplan"></a><br><b>Pipelined CNU floorplan</b></td><td align="center"><a href="results/innovus/pipe_cnu_placed.gif"><img src="results/innovus/pipe_cnu_placed.gif" width="320" alt="Pipelined CNU placed"></a><br><b>Pipelined CNU placed</b></td></tr>
+<tr><td align="center"><a href="results/innovus/pipe_cnu_routed.gif"><img src="results/innovus/pipe_cnu_routed.gif" width="320" alt="Pipelined CNU routed"></a><br><b>Pipelined CNU routed</b></td></tr>
+</table>
