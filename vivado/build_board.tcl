@@ -13,9 +13,11 @@ foreach m $mods {
     add_files -norecurse $f
 }
 set_property file_type Verilog [get_files -of_objects [get_filesets sources_1]]
-add_files -fileset constrs_1 -norecurse [file join $root vivado zed_demo.xdc]
-set_property USED_IN_SYNTHESIS false [get_files zed_demo.xdc]
-add_files -fileset constrs_1 -norecurse [file join $root vivado board_clock.xdc]
+add_files -fileset constrs_1 -norecurse [file join $root vivado zed_demo.tcl]
+set_property file_type XDC [get_files zed_demo.tcl]
+set_property USED_IN_SYNTHESIS false [get_files zed_demo.tcl]
+add_files -fileset constrs_1 -norecurse [file join $root vivado board_clock.tcl]
+set_property file_type XDC [get_files board_clock.tcl]
 source [file join $root vivado create_zed_system.tcl]
 set top [create_zed_system $root]
 set_property top $top [current_fileset]
@@ -34,3 +36,5 @@ report_timing_summary -delay_type max -max_paths 5 -file [file join $out timing_
 
 source [file join $root vivado implement_board.tcl]
 implement_zed_board $out
+
+
