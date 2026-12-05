@@ -21,8 +21,17 @@ The FPGA build targets the Zynq-7020 using [zed_soc_top](rtl/zed_soc_top.v). The
 
 ## Vivado flow
 
-The [board build script](vivado/build_board.tcl) is the starting point for the original Vivado project. A full rebuild also requires the original board constraints. The reported measurements come from the completed implementation. The board-interface test results come from simulation.
+The [board build script](vivado/build_board.tcl) is the starting point for the original Vivado project. The board pin and clock constraints are included as Tcl files and explicitly loaded as XDC constraints by the build script. The reported measurements come from the completed implementation. The board-interface test results come from simulation.
 
 ## Related team project
 
 The [team repository](https://github.com/Narendiran2005vb/QC-LDPC-Decoder) documents the SystemVerilog variants and their separate Vivado runs.
+
+
+Run the build from the repository root with Vivado installed for the Zynq-7020 target.
+
+```sh
+vivado -mode batch -source vivado/build_board.tcl
+```
+
+The flow creates the PS7 configuration, synthesizes the RTL, implements the design, and writes the reports and bitstream. The checked-in reports record the earlier verified run. This repository packaging update has not been rebuilt in Vivado.
