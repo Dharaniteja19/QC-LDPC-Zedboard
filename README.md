@@ -5,9 +5,6 @@ This project develops a shared minimum/second-minimum check-node unit, verifies 
 This overview follows **QC_LDPC_Project_Report_v2.pdf**, dated 27 November 2026.
 
 **Authors** — Dharani Teja M (124EC0016) and Narendiran VB (124EC0017)  
-**Course** — VLSI System Design Practice, 2026–2027  
-**Guide** — Dr. P Ranga Babu  
-**Department** — Electronics and Communication Engineering, IIITDM Kurnool
 
 ## Configuration
 
