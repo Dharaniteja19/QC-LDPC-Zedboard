@@ -167,13 +167,15 @@ iverilog -g2012 -s tb_pipe_cnu -o tb_pipe_cnu.vvp rtl/vtc_calc.v rtl/check_node_
 vvp tb_pipe_cnu.vvp
 
 iverilog -g2012 -s tb_ldpc_pipe_core -o tb_ldpc_pipe_core.vvp rtl/pipe_cnu.v rtl/ldpc_pipe_core.v tb/tb_ldpc_pipe_core.v
-vvp tb_ldpc_pipe_core.vvp +NF=12
+vvp tb_ldpc_pipe_core.vvp
 
 iverilog -g2012 -s tb_zed_demo -o tb_zed_demo.vvp rtl/pipe_cnu.v rtl/ldpc_pipe_core.v rtl/demo_rom.v rtl/zed_demo_top.v tb/tb_zed_demo.v
 vvp tb_zed_demo.vvp
 ```
 
-The decoder reads 648 signed LLRs and 648 expected bits per frame from [pipe_llr.txt](sim/pipe_llr.txt) and [pipe_exp.txt](sim/pipe_exp.txt). It defaults to one frame. The 12-frame command reports all frames before exiting nonzero on any bit mismatch. The expected bits are transmitted codewords, so noisy frames can fail even when the RTL agrees with the reference model.
+The decoder checks 12 frames by default. Each frame uses 648 signed [LLRs](sim/pipe_llr.txt) and 648 [transmitted bits](sim/pipe_exp.txt). The original [model output](sim/pipe_model.txt) records `F frame iterations converged bit_errors`. The test passes only when all three metrics match for every requested frame. The model does not export decoded bit vectors, so the test cannot compare individual decoded bits against the model.
+
+`PERFORMANCE` reports frame and bit errors relative to the transmitted bits. A noisy frame can contain errors and still match the model. Mismatches, timeouts and invalid inputs cause a nonzero exit. Use `+NF=1` for the first frame or supply matching files with `+LLR=...`, `+EXP=...` and `+MODEL=...`.
 
 `tb_zed_demo` prints LED status for frames 0–7. It has no pass/fail check on the decoded data. An invalid range or handshake timeout stops the simulation with `$fatal`.
 
