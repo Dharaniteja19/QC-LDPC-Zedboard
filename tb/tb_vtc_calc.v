@@ -87,7 +87,7 @@ module tb_vtc_calc;
         if (errors == 0)
             $display("\nPASS: all %0d tests matched the reference model.", tests);
         else
-            $display("\nFAIL: %0d/%0d tests had mismatches.", errors, tests);
+            $fatal(1, "FAIL: %0d/%0d tests had mismatches.", errors, tests);
 
         $finish;
     end

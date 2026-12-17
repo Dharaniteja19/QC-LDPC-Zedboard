@@ -61,7 +61,7 @@ module tb_pipe_cnu;
             end
         end
         if (errors == 0) $display("PASS: pipe_cnu == lane_core arithmetic on 20000 vectors (ctv_new, delta, parity), full pipeline");
-        else $display("FAIL: %0d mismatches", errors);
+        else $fatal(1, "FAIL: %0d mismatches", errors);
         $finish;
     end
 endmodule

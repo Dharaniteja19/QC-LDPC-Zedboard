@@ -20,13 +20,20 @@ module tb_ldpc_pipe_core;
         if (!$value$plusargs("LLR=%s", llr_file)) llr_file = "sim/pipe_llr.txt";
         if (!$value$plusargs("EXP=%s", exp_file)) exp_file = "sim/pipe_exp.txt";
         if (!$value$plusargs("NF=%d", nf)) nf = 1;
+        if (!(nf > 0)) $fatal(1, "NF must be positive");
         fd_l = $fopen(llr_file, "r"); fd_e = $fopen(exp_file, "r");
-        if (fd_l == 0 || fd_e == 0) begin $display("ERROR: cannot open vector files"); $finish; end
+        if (fd_l == 0 || fd_e == 0) $fatal(1, "cannot open vector files: %0s, %0s", llr_file, exp_file);
         tot_err = 0; bad_frames = 0; tot_iters = 0;
         for (f = 0; f < nf; f = f + 1) begin
             for (t = 0; t < N; t = t + 1) begin
-                code = $fscanf(fd_l, "%d", tmp); llr[t] = tmp[7:0];
-                code = $fscanf(fd_e, "%d", tmp); expv[t] = tmp[0];
+                code = $fscanf(fd_l, "%d", tmp);
+                if (code != 1 || ^tmp === 1'bx || tmp < -128 || tmp > 127)
+                    $fatal(1, "Invalid or missing llr at frame %0d sample %0d", f, t);
+                llr[t] = tmp[7:0];
+                code = $fscanf(fd_e, "%d", tmp);
+                if (code != 1 || ^tmp === 1'bx || tmp < 0 || tmp > 1)
+                    $fatal(1, "Invalid or missing expv at frame %0d sample %0d", f, t);
+                expv[t] = tmp[0];
             end
             rst_n = 0; repeat (3) tick; rst_n = 1; tick;
             for (b = 0; b < NB; b = b + 1) begin                       // load 24 blocks, one per clock
@@ -36,7 +43,7 @@ module tb_ldpc_pipe_core;
             ld_en = 0; tick;
             start = 1; cycles = 0;
             while (!ready && cycles < 20000) begin tick; cycles = cycles + 1; end
-            if (!ready) begin $display("FAIL: timeout on frame %0d", f); $finish; end
+            if (ready !== 1'b1) $fatal(1, "Timeout on frame %0d", f);
             last_cycles = cycles;
             errors = 0;
             for (b = 0; b < NB; b = b + 1) begin
@@ -48,6 +55,7 @@ module tb_ldpc_pipe_core;
             tot_err = tot_err + errors; if (errors != 0) bad_frames = bad_frames + 1; tot_iters = tot_iters + iters_used;
         end
         $display("SUMMARY frames=%0d frame_errors=%0d bit_errors=%0d avg_iters=%0d.%02d last_frame_cycles=%0d", nf, bad_frames, tot_err, tot_iters / nf, (tot_iters * 100 / nf) % 100, last_cycles);
+        if (tot_err != 0) $fatal(1, "%0d bit errors in %0d frames", tot_err, bad_frames);
         $finish;
     end
 endmodule

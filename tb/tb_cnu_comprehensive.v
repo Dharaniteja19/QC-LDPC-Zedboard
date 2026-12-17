@@ -79,7 +79,7 @@ module tb_cnu_comprehensive;
         if (errors == 0)
             $display("PASS: tb_cnu_comprehensive all %0d checks passed!", tests);
         else
-            $display("FAIL: tb_cnu_comprehensive %0d errors", errors);
+            $fatal(1, "FAIL: tb_cnu_comprehensive %0d errors", errors);
         $finish;
     end
 endmodule
