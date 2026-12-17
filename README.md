@@ -149,6 +149,34 @@ Program the supplied bitstream through Vivado Hardware Manager over USB-JTAG.
 
 These frame outcomes come from board-level simulation. Physical-board validation remains pending. The two difficult noisy frames agree with the model at the iteration limit.
 
+## RTL simulation
+
+Run each pair from the repository root with Icarus Verilog installed.
+
+```sh
+iverilog -g2012 -s tb_check_node_unit -o tb_check_node_unit.vvp rtl/check_node_unit.v tb/tb_check_node_unit.v
+vvp tb_check_node_unit.vvp
+
+iverilog -g2012 -s tb_cnu_comprehensive -o tb_cnu_comprehensive.vvp rtl/check_node_unit.v tb/tb_cnu_comprehensive.v
+vvp tb_cnu_comprehensive.vvp
+
+iverilog -g2012 -s tb_vtc_calc -o tb_vtc_calc.vvp rtl/vtc_calc.v tb/tb_vtc_calc.v
+vvp tb_vtc_calc.vvp
+
+iverilog -g2012 -s tb_pipe_cnu -o tb_pipe_cnu.vvp rtl/vtc_calc.v rtl/check_node_unit.v rtl/lane_core.v rtl/pipe_cnu.v tb/tb_pipe_cnu.v
+vvp tb_pipe_cnu.vvp
+
+iverilog -g2012 -s tb_ldpc_pipe_core -o tb_ldpc_pipe_core.vvp rtl/pipe_cnu.v rtl/ldpc_pipe_core.v tb/tb_ldpc_pipe_core.v
+vvp tb_ldpc_pipe_core.vvp +NF=12
+
+iverilog -g2012 -s tb_zed_demo -o tb_zed_demo.vvp rtl/pipe_cnu.v rtl/ldpc_pipe_core.v rtl/demo_rom.v rtl/zed_demo_top.v tb/tb_zed_demo.v
+vvp tb_zed_demo.vvp
+```
+
+The decoder reads 648 signed LLRs and 648 expected bits per frame from [pipe_llr.txt](sim/pipe_llr.txt) and [pipe_exp.txt](sim/pipe_exp.txt). It defaults to one frame. The 12-frame command reports all frames before exiting nonzero on any bit mismatch. The expected bits are transmitted codewords, so noisy frames can fail even when the RTL agrees with the reference model.
+
+`tb_zed_demo` prints LED status for frames 0–7. It has no pass/fail check on the decoded data. An invalid range or handshake timeout stops the simulation with `$fatal`.
+
 ## Repository and build
 
 | Path | Contents |
