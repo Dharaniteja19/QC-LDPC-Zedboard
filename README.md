@@ -124,6 +124,8 @@ GDSII sizes are reported project outcomes. The repository provides the associate
 
 ## ZedBoard demonstration
 
+Our team programmed the ZedBoard, verified decoder outputs on the board and demonstrated the implementation to faculty.
+
 Program the supplied bitstream through Vivado Hardware Manager over USB-JTAG.
 
 | Control | Function |
@@ -147,7 +149,7 @@ Program the supplied bitstream through Vivado Hardware Manager over USB-JTAG.
 | 6 | 20 | No | 2 |
 | 7 | 20 | No | 95 |
 
-These frame outcomes come from board-level simulation. Physical-board validation remains pending. The two difficult noisy frames agree with the model at the iteration limit.
+These frame outcomes come from board-level simulation. The two difficult noisy frames agree with the model at the iteration limit.
 
 ## RTL simulation
 
@@ -200,7 +202,6 @@ Board constraints are stored as Tcl files and explicitly assigned XDC file type 
 
 ## Remaining validation
 
-- Test the generated bitstream on the physical ZedBoard.
 - Close the full ASIC decoder's hold timing and rerun verification with SDF.
 - Perform standalone LVS and rule-deck DRC.
 - Measure board power and use representative switching activity for estimation.
